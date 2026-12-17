@@ -1149,10 +1149,13 @@
     .dg-vein { animation: dg-vein 1.4s ease-in-out infinite alternate; }
     @keyframes dg-bolt { 0%, 100% { opacity: 1; } 10% { opacity: 0.15; } 18% { opacity: 1; } 50% { opacity: 0; } 58% { opacity: 1; } 75% { opacity: 0.35; } }
     @keyframes dg-vein { from { opacity: 0.5; } to { opacity: 1; } }
+    /* The treasure hoard in the stage corner: sparkles twinkle (still when reduced motion is on) */
+    @keyframes hoard-glint { 0%, 100% { opacity: 0.25; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1); } }
+    .hoard-glint { transform-box: fill-box; transform-origin: center; animation: hoard-glint 2.4s ease-in-out infinite; }
     .xp-draining { background-image: linear-gradient(to right, rgb(var(--loud-600)), rgb(var(--loud-400))) !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      .dg-breathe, .dg-wing-flap, .dg-tail, .dg-egg-rock, .dg-aura, .dg-crest, .dg-bolt, .dg-vein, .dragon-wrap.is-loud, .scene-star, .scene-snow, .scene-ember, .scene-firefly, .scene-rain, .scene-sand, .scene-flash, .scene-skyflash, .scene-aurora, .scene-shimmer, .scene-shoot, .scene-glow, .scene-glint, .scene-bubble, .scene-leaf, .scene-bat, .scene-drift { animation: none !important; }
+      .dg-breathe, .dg-wing-flap, .dg-tail, .dg-egg-rock, .dg-aura, .dg-crest, .dg-bolt, .dg-vein, .dragon-wrap.is-loud, .scene-star, .scene-snow, .scene-ember, .scene-firefly, .scene-rain, .scene-sand, .scene-flash, .scene-skyflash, .scene-aurora, .scene-shimmer, .scene-shoot, .scene-glow, .scene-glint, .scene-bubble, .scene-leaf, .scene-bat, .scene-drift, .hoard-glint { animation: none !important; }
     }
 
     /* STONE-LAYER:START */
@@ -1346,13 +1349,13 @@
     @media (min-width: 640px) { html body :is(#loudCard, #quietCard) { padding: 1rem; } }
     html body .timer-digits { font-size: clamp(1.6rem, calc((100cqw - 6px) / 3.7), 9rem); }
     html body .timer-digits.long { font-size: clamp(1.3rem, calc((100cqw - 6px) / 4.9), 7.4rem); }
-    html body :is(#loudTimeDisplay, #quietTimeDisplay, #netTimeDisplay) {
+    html body :is(#loudTimeDisplay, #quietTimeDisplay, #netTimeDisplay, #ratioDisplay) {
       padding: 0.08em 0.2em 0.1em; border-radius: 8px; max-width: 100%; white-space: nowrap; font-variant-numeric: tabular-nums;
       background: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.26));
       border: 2px solid rgb(0 0 0 / 0.4); border-bottom-color: rgb(255 255 255 / 0.1);
       box-shadow: inset 0 4px 10px rgb(0 0 0 / 0.55);
     }
-    html.light body :is(#loudTimeDisplay, #quietTimeDisplay, #netTimeDisplay) {
+    html.light body :is(#loudTimeDisplay, #quietTimeDisplay, #netTimeDisplay, #ratioDisplay) {
       background: linear-gradient(rgb(var(--base-950) / 0.9), rgb(var(--base-900) / 0.7)); border-color: rgb(var(--base-700) / 0.6); box-shadow: inset 0 3px 8px rgb(60 40 15 / 0.28);
     }
     html body :is(#loudStatusPill, #quietStatusPill, #dragonMood) {
@@ -1445,7 +1448,7 @@
       backdrop-filter: none; -webkit-backdrop-filter: none;
     }
     html body #cardModal { background-color: rgb(8 6 4 / 0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
-    html body :is(#calibrateModal, #galleryModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div {
+    html body :is(#calibrateModal, #galleryModal, #styleModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div {
       border-radius: 14px; border: 10px solid transparent;
       background-color: rgb(var(--base-800));
       background-image: radial-gradient(circle at 5px 5px, var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at calc(100% - 5px) 5px, var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at 5px calc(100% - 5px), var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at 50% 5px, var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at 50% calc(100% - 5px), var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at 5px 50%, var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), radial-gradient(circle at calc(100% - 5px) 50%, var(--iron-hi) 0 0.7px, var(--iron) 1.4px 2.7px, var(--iron-lo) 3.3px 3.6px, transparent 3.8px), linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.28)), var(--tex);
@@ -1453,7 +1456,7 @@
       box-shadow: inset 0 0 0 2px rgb(var(--accent-600) / 0.85), inset 0 0 0 4px rgb(0 0 0 / 0.5), inset 0 0 0 999px rgb(var(--base-900) / 0.62),
         0 0 0 3px rgb(var(--base-950)), 0 24px 60px rgb(0 0 0 / 0.65);
     }
-    html.light body :is(#calibrateModal, #galleryModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div {
+    html.light body :is(#calibrateModal, #galleryModal, #styleModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div {
       box-shadow: inset 0 0 0 2px rgb(var(--accent-600) / 0.85), inset 0 0 0 4px rgb(0 0 0 / 0.25), inset 0 0 0 999px rgb(var(--base-900) / 0.7), 0 0 0 3px rgb(var(--base-700)), 0 24px 60px rgb(0 0 0 / 0.5);
     }
     html body #timeExpiredModal > div { border-color: transparent; box-shadow: inset 0 0 0 2px rgb(var(--accent-400)), inset 0 0 0 4px rgb(0 0 0 / 0.5), inset 0 0 0 999px rgb(var(--base-900) / 0.62), 0 0 0 3px rgb(var(--base-950)), 0 0 60px rgb(var(--accent-500) / 0.4), 0 24px 60px rgb(0 0 0 / 0.65); }
@@ -1471,7 +1474,7 @@
     html.light body :is(#calibrateModal, #settingsModal) > div > div[class*="rounded-2xl"], html.light body :is(#calibrateModal, #settingsModal) > div > div > div[class*="rounded-2xl"] {
       border-color: rgb(var(--base-700) / 0.6); box-shadow: inset 0 3px 8px rgb(60 40 15 / 0.22), 0 1px 0 rgb(255 255 255 / 0.5);
     }
-    html body :is(#galleryModal, #sceneModal, #leaderboardModal, #logsModal, #calibrateModal, #settingsModal) .rounded-2xl:not(button) { border-radius: 8px; }
+    html body :is(#galleryModal, #styleModal, #sceneModal, #leaderboardModal, #logsModal, #calibrateModal, #settingsModal) .rounded-2xl:not(button) { border-radius: 8px; }
     html body :is(#galleryNow, #galleryBlend, #galleryHybrids) > div { border-radius: 8px; }
     html body #galleryGrid > :is(button, div) { border-radius: 8px; position: relative; }
     html body #galleryGrid > :is(button, div)::after {
@@ -1572,7 +1575,7 @@
     }
     @media (max-width: 639px) {
       html body #dragonStage { border-width: 9px; border-radius: 12px; background-image: radial-gradient(circle at 4.5px 4.5px, var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at calc(100% - 4.5px) 4.5px, var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at 4.5px calc(100% - 4.5px), var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at calc(100% - 4.5px) calc(100% - 4.5px), var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at 50% 4.5px, var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at 50% calc(100% - 4.5px), var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at 4.5px 50%, var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), radial-gradient(circle at calc(100% - 4.5px) 50%, var(--iron-hi) 0 0.6px, var(--iron) 1.3px 2.4px, var(--iron-lo) 2.9px 3.3px, transparent 3.4px), linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 35%, rgb(0 0 0 / 0.3)), var(--tex); }
-      html body :is(#calibrateModal, #galleryModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div { border-width: 8px; background-image: radial-gradient(circle at 4px 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at 4px calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.28)), var(--tex); }
+      html body :is(#calibrateModal, #galleryModal, #styleModal, #sceneModal, #leaderboardModal, #logsModal, #settingsModal, #timeExpiredModal) > div { border-width: 8px; background-image: radial-gradient(circle at 4px 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at 4px calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.28)), var(--tex); }
       html body #profilePicker > div { border-width: 9px; background-image: radial-gradient(circle at 4px 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) 4px, var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at 4px calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--iron-hi) 0 0.6px, var(--iron) 1.2px 2.2px, var(--iron-lo) 2.7px 3.0px, transparent 3.1px), linear-gradient(135deg, rgb(255 255 255 / 0.14), transparent 30%, rgb(0 0 0 / 0.3)), var(--tex); }
       html body :is(#loudCard, #quietCard) { border-width: 4px; }
       html body :is(#loudCard, #quietCard, .stone-panel)::before { background: radial-gradient(circle at 8px 8px, var(--iron-hi) 0 0.5px, var(--iron) 1.1px 2.1px, var(--iron-lo) 2.6px 2.9px, transparent 3.0px), radial-gradient(circle at calc(100% - 8px) 8px, var(--iron-hi) 0 0.5px, var(--iron) 1.1px 2.1px, var(--iron-lo) 2.6px 2.9px, transparent 3.0px), radial-gradient(circle at 8px calc(100% - 8px), var(--iron-hi) 0 0.5px, var(--iron) 1.1px 2.1px, var(--iron-lo) 2.6px 2.9px, transparent 3.0px), radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), var(--iron-hi) 0 0.5px, var(--iron) 1.1px 2.1px, var(--iron-lo) 2.6px 2.9px, transparent 3.0px); }
@@ -1617,15 +1620,15 @@
        numbers lined up. Each clock card lies on its side: name on the left,
        digits on the right.
        ========================================================================== */
-    html body #netCard { container-type: inline-size; }
-    html body #netCard .timer-digits, html body #netCard .timer-digits.long { font-size: clamp(32px, 12cqw, 72px); }
+    html body :is(#netCard, #ratioCard) { container-type: inline-size; }
+    html body :is(#netCard, #ratioCard) .timer-digits, html body :is(#netCard, #ratioCard) .timer-digits.long { font-size: clamp(32px, 12cqw, 72px); }
     @media (min-width: 1024px) {
       html body #playField { gap: 0.75rem 1.25rem; }
       html body :is(#loudCard, #quietCard) {
         display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
         column-gap: 0.75rem; row-gap: 0.3rem; align-items: center; padding: 0.6rem 0.9rem; container-type: inline-size;
       }
-      html body #netCard { padding: 0.45rem 0.9rem; }
+      html body :is(#netCard, #ratioCard) { padding: 0.45rem 0.9rem; }
       html body .tc-head { grid-column: 1; grid-row: 1; gap: 0.5rem; }
       html body .tc-head > div:first-child { width: 44px; height: 44px; font-size: 22px; border-width: 3px; border-radius: 12px; }
       html body .tc-head h2 { font-size: 24px; white-space: nowrap; }
@@ -1636,8 +1639,8 @@
       html body .tc-main { grid-column: 2; grid-row: 1 / span 3; align-items: flex-end; text-align: right; padding: 0; min-width: 0; }
       html body .tc-main > p { margin-top: 2px; font-size: 13px; }
       html body .tc-main #silenceBox { margin-top: 4px; padding: 3px 8px; }
-      html body :is(#loudCard, #quietCard, #netCard) .timer-digits { font-size: clamp(34px, calc(100cqw / 7.7), 110px); }
-      html body :is(#loudCard, #quietCard, #netCard) .timer-digits.long { font-size: clamp(28px, calc(100cqw / 9.8), 86px); }
+      html body :is(#loudCard, #quietCard, #netCard, #ratioCard) .timer-digits { font-size: clamp(34px, calc(100cqw / 7.7), 110px); }
+      html body :is(#loudCard, #quietCard, #netCard, #ratioCard) .timer-digits.long { font-size: clamp(28px, calc(100cqw / 9.8), 86px); }
     }
     @media (min-width: 1024px) and (max-height: 800px) {
       html body .tc-head > div > span { display: none; }
@@ -1646,6 +1649,12 @@
     /* Very short: the dragon also tucks up beside the hearts (the title stays on top of it) */
     @media (min-width: 1024px) and (max-height: 800px) {
       html.fit-field body #dragonArea { margin-top: -2.25rem; }
+    }
+      /* Header: the Dragon Style button made the row ~50px too wide for a 1440px screen, so the
+       buttons sit a little closer together until there is room (2xl) */
+    @media (min-width: 1024px) and (max-width: 1535px) {
+      #topBar > div:last-child { gap: 0.45rem; }
+      #topBar > div:last-child > button { padding-left: 0.6rem; padding-right: 0.6rem; }
     }
   </style>
 </head>
@@ -2025,6 +2034,13 @@
         <span class="hidden sm:inline">Scenes</span>
       </button>
 
+      <!-- Dragon Style: treasure unlocks things to dress the dragon in -->
+      <button id="styleBtn" title="Dragon Style" class="relative flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-violet-800 hover:bg-violet-750 text-amber-300 border border-violet-700 transition">
+        <span>🎨</span>
+        <span class="hidden 2xl:inline whitespace-nowrap">Dragon Style</span>
+        <span id="styleNewDot" class="hidden on-color absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] leading-none font-bold animate-pulse">NEW</span>
+      </button>
+
       <!-- Dragon Gallery: every dragon type this player has raised to Monarch -->
       <button id="galleryBtn" title="Dragon Gallery" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-violet-800 hover:bg-violet-750 text-pink-300 border border-violet-700 transition">
         <span>🐉</span>
@@ -2110,10 +2126,10 @@
   <!-- Main Playing Field: Loud card | Dragon stage | Quiet card -->
   <main class="flex-1 max-w-[1680px] w-full mx-auto p-3 sm:p-6 lg:p-6 flex flex-col justify-center">
 
-    <div id="playField" class="grid grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 sm:gap-6 items-stretch">
+    <div id="playField" class="grid grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] gap-3 sm:gap-6 items-stretch">
 
       <!-- DRAGON STAGE (center) -->
-      <section id="dragonStage" class="col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:row-span-3 relative flex flex-col overflow-hidden rounded-[2.5rem] border-4 border-violet-800 shadow-2xl min-h-[420px] sm:min-h-[520px]">
+      <section id="dragonStage" class="col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:row-span-4 relative flex flex-col overflow-hidden rounded-[2.5rem] border-4 border-violet-800 shadow-2xl min-h-[420px] sm:min-h-[520px]">
         <!-- Background scene: the theme's night scene for the egg, then the dragon type's own scene (built by sceneArt) -->
         <div id="stageScene" class="absolute inset-0 transition-opacity duration-500">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -2176,6 +2192,8 @@
         <div id="dragonArea" class="relative z-10 flex-1 flex items-end justify-center min-h-[200px]">
           <!-- Grown dragons that laid an egg (the family) -->
           <div id="dragonFamily" class="hidden absolute left-1 sm:left-3 bottom-1 pointer-events-none" title="Dragon family"></div>
+          <!-- The treasure hoard (built by hoardArt; the dragon stays in front of it) -->
+          <div id="dragonHoard" class="hidden absolute right-1 sm:right-3 bottom-1 w-24 sm:w-32 pointer-events-none" aria-hidden="true"></div>
           <div id="dragonWrap" class="dragon-wrap is-paused w-[min(80%,330px)] aspect-square">
             <svg id="dragonSvg" class="w-full h-full overflow-visible" viewBox="0 0 240 240" aria-label="Class dragon"></svg>
           </div>
@@ -2272,6 +2290,14 @@
           <h2 class="text-lg sm:text-2xl font-display font-bold text-white leading-tight">Difference</h2>
         </div>
         <div id="netTimeDisplay" class="relative z-10 timer-digits font-display numeral-display font-bold text-white select-none" aria-live="off">00:00</div>
+      </div>
+      <!-- RATIO CARD: Quiet Time to Loud Time, the smaller side shown as 1 (green when quiet is ahead, red when loud is) -->
+      <div id="ratioCard" title="Quiet Time to Loud Time" class="stone-panel relative flex items-center justify-between gap-3 px-4 py-2 sm:px-6 rounded-[2rem] bg-gradient-to-b from-violet-900 to-violet-950 border-4 border-violet-800 shadow-2xl overflow-hidden col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-4">
+        <div class="relative z-10 min-w-0">
+          <span class="block text-xs font-bold tracking-widest uppercase text-slate-300">Quiet : Loud</span>
+          <h2 class="text-lg sm:text-2xl font-display font-bold text-white leading-tight">Ratio</h2>
+        </div>
+        <div id="ratioDisplay" class="relative z-10 timer-digits font-display numeral-display font-bold text-white select-none" aria-live="off">1 : 1</div>
       </div>
     </div>
 
@@ -2506,6 +2532,34 @@
     </div>
   </div>
 
+  <!-- DRAGON STYLE: the treasure the dragon finds unlocks things to wear (built by renderStyleMenu) -->
+  <div id="styleModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-violet-900 border border-violet-700 rounded-3xl w-full max-w-3xl p-5 sm:p-6 shadow-2xl relative max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-violet-800">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl">🎨</span>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white truncate">Dragon Style</h3>
+            <p class="text-xs text-slate-400">Every treasure the dragon finds unlocks something new to wear.</p>
+          </div>
+        </div>
+        <button id="closeStyleBtn" class="shrink-0 flex items-center gap-1.5 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-violet-800 transition"><span class="kbd" title="Press Esc to close">Esc</span><span>✕</span></button>
+      </div>
+      <div class="mt-4 overflow-y-auto pr-1 flex flex-col sm:flex-row gap-4">
+        <div class="sm:w-60 shrink-0 flex flex-col gap-3">
+          <button id="stylePreviewBtn" type="button" title="Tap to see other sizes" class="rounded-2xl bg-violet-950 border border-violet-800 hover:border-pink-500/60 p-3 transition">
+            <div class="aspect-square max-w-[220px] mx-auto">
+              <svg id="stylePreviewSvg" viewBox="-20 -40 280 290" class="w-full h-full overflow-visible" aria-label="Dragon preview"></svg>
+            </div>
+            <div id="stylePreviewLabel" class="text-xs font-bold text-slate-300 mt-1"></div>
+          </button>
+          <div id="styleProgress" class="rounded-2xl bg-violet-950 border border-violet-800 p-3 text-xs"></div>
+        </div>
+        <div id="styleSections" class="flex-1 min-w-0 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- SCENES: pick a background, or mix your own in the Scene Remixer (built by renderSceneMenu) -->
   <div id="sceneModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-violet-900 border border-violet-700 rounded-3xl w-full max-w-4xl p-5 sm:p-6 shadow-2xl relative max-h-[92vh] flex flex-col">
@@ -2665,6 +2719,11 @@
             <div class="text-sm font-semibold text-white">Grace period after a level-up</div>
             <div class="text-[11px] text-slate-400 mb-1.5">A short burst of excitement right after a level-up won't cost hearts. Nothing about this is shown on screen.</div>
             <div id="dragonGracePicker" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">Quiet Time to find a treasure</div>
+            <div class="text-[11px] text-slate-400 mb-1.5">While the dragon is out and the class is quiet, it finds a treasure this often. Each treasure unlocks something in 🎨 Dragon Style.</div>
+            <div id="dragonTreasurePicker" class="grid grid-cols-3 gap-1.5"></div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1">
             <p id="dragonRulesSummary" class="text-[11px] text-slate-400"></p>
@@ -3356,6 +3415,10 @@
       dragonHearts: 3,   // can be fractional while draining/refilling
       dragonHiding: false,
       dragonCoaxMs: 0,   // quiet time so far while hiding
+      dragonTreasure: 0, // treasures found, ever (per class; drives the Dragon Style unlocks)
+      treasureMs: 0,     // quiet time so far toward the next treasure
+      treasureSeen: 0,   // how many unlocks the class has already looked at
+      dragonLook: {},    // what the dragon wears (see LOOK_DEFAULTS)
       dragonLevel: 0,
       dragonBest: 0,
       dragonFamily: 0,    // grown dragons that reached the final form and laid an egg
@@ -3373,13 +3436,14 @@
     // Dragon levels: grows one level per X quiet minutes. Loud Time never takes levels away:
     // it drains hearts, and with no hearts left the dragon hides (no growth) until the
     // class stays quiet long enough to coax it out. All of this is set in Settings.
-    const DRAGON_DEFAULTS = { quietMin: 3, hearts: 3, heartSec: 20, hideSec: 30, graceSec: 10 };
+    const DRAGON_DEFAULTS = { quietMin: 3, hearts: 3, heartSec: 20, hideSec: 30, graceSec: 10, treasureMin: 5 };
     const DRAGON_OPTIONS = {
       quietMin: [1, 2, 3, 5, 10, 15],
       hearts: [1, 2, 3, 4, 5],
       heartSec: [10, 20, 30, 60],
       hideSec: [15, 30, 60, 90, 120],
       graceSec: [0, 5, 10, 15, 20],
+      treasureMin: [3, 5, 10],
     };
     const HEART_REFILL_MS = 30000; // Quiet Time refills one heart every 30 seconds
     const dragonSettings = { ...DRAGON_DEFAULTS };
@@ -3669,6 +3733,8 @@
       dragonFamily: document.getElementById('dragonFamily'),
       dragonHearts: document.getElementById('dragonHearts'),
       galleryModal: document.getElementById('galleryModal'),
+      styleModal: document.getElementById('styleModal'),
+      dragonHoard: document.getElementById('dragonHoard'),
       sceneModal: document.getElementById('sceneModal'),
       leaderboardModal: document.getElementById('leaderboardModal'),
       cardModal: document.getElementById('cardModal'),
@@ -3718,6 +3784,7 @@
       quietRatioLabel: document.getElementById('quietRatioLabel'),
       totalTimeDisplay: document.getElementById('totalTimeDisplay'),
       netTimeDisplay: document.getElementById('netTimeDisplay'),
+      ratioDisplay: document.getElementById('ratioDisplay'),
       totalSwitchesDisplay: document.getElementById('totalSwitchesDisplay'),
       currentModeLabel: document.getElementById('currentModeLabel'),
 
@@ -3839,6 +3906,7 @@
           const dragonEvent = stepDragon(state, state.activeTimer, delta);
           if (dragonEvent === 'hide') dragonRanOff();
           else if (dragonEvent === 'return') dragonCameBack();
+          if (state.activeTimer === 'quiet' && !state.dragonHiding) stepTreasure(delta);
 
           state.secondTracker += delta;
           if (state.secondTracker >= 1000) {
@@ -4006,6 +4074,17 @@
       dom.netTimeDisplay.classList.toggle('text-white', netSign === 0);
       dom.netTimeDisplay.classList.toggle('text-quiet-300', netSign > 0);
       dom.netTimeDisplay.classList.toggle('text-loud-400', netSign < 0);
+
+      // Ratio: Quiet to Loud, the smaller side as 1 (e.g. 3.5 : 1 or 1 : 2), from the time really spent
+      const ratioQ = state.quietElapsedMs, ratioL = state.loudElapsedMs;
+      const fmtRatio = (x) => x >= 100 ? '99+' : x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10);
+      let ratioText = '1 : 1';
+      if (netSign > 0) ratioText = ratioL < 1000 ? '1 : 0' : fmtRatio(ratioQ / ratioL) + ' : 1';
+      else if (netSign < 0) ratioText = ratioQ < 1000 ? '0 : 1' : '1 : ' + fmtRatio(ratioL / ratioQ);
+      dom.ratioDisplay.textContent = ratioText;
+      dom.ratioDisplay.classList.toggle('text-white', netSign === 0);
+      dom.ratioDisplay.classList.toggle('text-quiet-300', netSign > 0);
+      dom.ratioDisplay.classList.toggle('text-loud-400', netSign < 0);
 
       let loudPercent = 50;
       let quietPercent = 50;
@@ -4387,7 +4466,8 @@
       const entry = currentDragon(), sp = speciesOf(entry);
       updateScene(level === 0 ? 'neutral' : entry.species);
       Object.entries(sp.colors).forEach(([k, v]) => dom.dragonWrap.style.setProperty(`--dragon-${k}`, v));
-      dom.dragonSvg.innerHTML = state.dragonHiding ? hidingArt(level, entry) : dragonArtFor(level, entry);
+      dom.dragonSvg.innerHTML = state.dragonHiding ? hidingArt(level, entry) : dragonArtFor(level, entry, wornLook());
+      renderHoard();
       renderHearts();
       dom.dragonWrap.classList.toggle('is-mega', level >= DRAGON_MEGA_LEVEL);
       // Bigger Mega forms: a glow in the dragon type's colors that deepens and widens
@@ -4591,13 +4671,13 @@
 
     // Levels past Mega use the Mega drawing with that many transformations
     // Wrapped in the dragon type's colors so it looks right anywhere (stage, pop-ups, family, gallery)
-    const dragonArtFor = (level, entry = currentDragon()) => {
+    const dragonArtFor = (level, entry = currentDragon(), look = null) => {
       const sp = speciesOf(entry);
-      return `<g style="${speciesStyle(sp)}">${dragonArt(Math.min(level, DRAGON_MEGA_LEVEL), artStars(level), sp, level >= DRAGON_TOP_LEVEL, entry.rarity)}</g>`;
+      return `<g style="${speciesStyle(sp)}">${dragonArt(Math.min(level, DRAGON_MEGA_LEVEL), artStars(level), sp, level >= DRAGON_TOP_LEVEL, entry.rarity, look)}</g>`;
     };
 
     // Small copies (pop-ups, family) never sleep, so leave out the "Zzz"
-    const awakeArt = (level, entry) => dragonArtFor(level, entry).replace(/<g class="dg-zzz">.*?<\/g>/s, '');
+    const awakeArt = (level, entry, look = null) => dragonArtFor(level, entry, look).replace(/<g class="dg-zzz">.*?<\/g>/s, '');
 
     function miniDragon(level, entry) {
       return `<svg viewBox="-10 -10 260 260" class="w-16 h-16 overflow-visible">${awakeArt(level, entry)}</svg>`;
@@ -4962,20 +5042,267 @@
       return spots.slice(0, rank).map(([x, y, r], i) => sparkle(x, y, r, rank === 5 ? RAINBOW[i] : c, 1).replace('/>', ' stroke="rgb(var(--dragon-ink))" stroke-width="0.8" stroke-linejoin="round"/>')).join('');
     }
 
-    function dragonArt(level, stars = 0, sp = DRAGON_SPECIES.volcano, crown = false, rarity = 'common') {
+    /* ==========================================================================
+       TREASURE & DRAGON STYLE: while the class is quiet the dragon finds treasure.
+       Each treasure (counted per class, forever) unlocks the next DRAGON_UNLOCKS item
+       to dress the dragon in. What it wears is drawn by dragonArt's `look` argument.
+       ========================================================================== */
+    const SCARF_COLORS = { red: '#e11d48', blue: '#2563eb', green: '#16a34a', gold: '#eab308', purple: '#9333ea' };
+    const RING_COLORS = { gold: '#facc15', silver: '#e2e8f0', rose: '#fb7185' };
+    const WING_STAR_COLORS = { gold: '#fde047', white: '#ffffff', pink: '#f9a8d4' };
+    const SADDLE_COLORS = { brown: '#92400e', red: '#dc2626', blue: '#2563eb' };
+    const NEST_COLORS = { pink: ['#be185d', '#f9a8d4'], blue: ['#1d4ed8', '#93c5fd'], green: ['#15803d', '#86efac'], gold: ['#a16207', '#fde047'], purple: ['#6d28d9', '#c4b5fd'] };
+    const HATS = { none: ['None', '🚫'], party: ['Party hat', '🥳'], flowers: ['Flower crown', '🌸'], pirate: ['Pirate hat', '🏴‍☠️'], crown: ['Gold crown', '👑'], wizard: ['Wizard hat', '🧙'] };
+    const GLASSES = { none: ['None', '🚫'], round: ['Round glasses', '👓'], shades: ['Sunglasses', '🕶️'] };
+    const LOOK_DEFAULTS = { hat: 'none', glasses: 'none', scarf: 'none', horns: 'none', wings: 'none', saddle: 'none', nest: 'none' };
+    const LOOK_CHOICES = { hat: HATS, glasses: GLASSES, scarf: { none: 1, ...SCARF_COLORS }, horns: { none: 1, ...RING_COLORS }, wings: { none: 1, ...WING_STAR_COLORS }, saddle: { none: 1, ...SADDLE_COLORS }, nest: { none: 1, ...NEST_COLORS } };
+
+    // Each treasure unlocks the next of these, in order
+    const DRAGON_UNLOCKS = [
+      { id: 'scarf', icon: '🧣', name: 'Scarf' },
+      { id: 'nest', icon: '🪺', name: 'Nest colors' },
+      { id: 'horns', icon: '💍', name: 'Horn rings' },
+      { id: 'hat:party', icon: '🥳', name: 'Party hat' },
+      { id: 'glasses:round', icon: '👓', name: 'Round glasses' },
+      { id: 'wings', icon: '✨', name: 'Wing stars' },
+      { id: 'hat:flowers', icon: '🌸', name: 'Flower crown' },
+      { id: 'glasses:shades', icon: '🕶️', name: 'Sunglasses' },
+      { id: 'hat:pirate', icon: '🏴‍☠️', name: 'Pirate hat' },
+      { id: 'saddle', icon: '🐎', name: 'Saddle' },
+      { id: 'hat:crown', icon: '👑', name: 'Gold crown' },
+      { id: 'hat:wizard', icon: '🧙', name: 'Wizard hat' },
+    ];
+    // The treasure number that unlocks something (1 = the first treasure)
+    const unlockAt = (id) => DRAGON_UNLOCKS.findIndex(u => u.id === id) + 1;
+    const lookUnlockId = (slot, value) => value === 'none' ? null : (slot === 'hat' || slot === 'glasses') ? `${slot}:${value}` : slot;
+    const isUnlocked = (id) => !id || state.dragonTreasure >= unlockAt(id);
+    // A look made only of known choices (loaded saves may hold anything)
+    function cleanLook(l) {
+      const out = { ...LOOK_DEFAULTS };
+      if (l && typeof l === 'object') Object.keys(LOOK_DEFAULTS).forEach(k => {
+        if (typeof l[k] === 'string' && Object.prototype.hasOwnProperty.call(LOOK_CHOICES[k], l[k])) out[k] = l[k];
+      });
+      return out;
+    }
+    // What the dragon wears right now: only things the class has unlocked
+    function wornLook() {
+      const look = cleanLook(state.dragonLook);
+      Object.keys(look).forEach(k => { if (!isUnlocked(lookUnlockId(k, look[k]))) look[k] = 'none'; });
+      return look;
+    }
+    // Old saves have none of the treasure fields: they load as 0
+    function sanitizeTreasure() {
+      const whole = (v) => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+      state.dragonTreasure = whole(state.dragonTreasure);
+      state.treasureSeen = Math.min(whole(state.treasureSeen), state.dragonTreasure);
+      state.treasureMs = Number.isFinite(state.treasureMs) && state.treasureMs > 0 ? Math.min(state.treasureMs, 10 * 60000) : 0;
+      state.dragonLook = cleanLook(state.dragonLook);
+    }
+
+    const TREASURES = [
+      ['🪙', 'a pile of gold coins'], ['💎', 'a sparkling ruby'], ['💎', 'a deep blue sapphire'], ['💎', 'a green emerald'],
+      ['🏆', 'a golden goblet'], ['💠', 'a crown jewel'], ['📜', 'an ancient scroll'], ['🔮', 'a magic orb'], ['🥚', 'a golden egg'],
+    ];
+    let treasureBag = []; // every treasure once before any repeats
+    function pickTreasure() {
+      if (treasureBag.length === 0) treasureBag = TREASURES.slice().sort(() => Math.random() - 0.5);
+      return treasureBag.pop();
+    }
+    // Quiet Time with the dragon out and about counts toward the next treasure
+    function stepTreasure(delta) {
+      state.treasureMs += delta;
+      const need = dragonSettings.treasureMin * 60000;
+      if (state.treasureMs >= need) {
+        state.treasureMs %= need;
+        foundTreasure();
+      }
+    }
+    function foundTreasure() {
+      const [icon, what] = pickTreasure();
+      state.dragonTreasure++;
+      const nick = nickOf(currentDragon());
+      renderHoard();
+      replayAnimation(dom.dragonHoard, 'badge-pop', 600);
+      spawnStageParticles([icon, '✨', '🪙'], 10);
+      sound.playQuietMilestone();
+      addMilestone('quiet', icon, `Treasure #${state.dragonTreasure}: ${escapeHtml(nick || 'The dragon')} found ${what}`);
+      showToast('quiet', icon, 'Treasure!', `${escapeHtml(nick || 'The dragon')} found ${what}.`);
+      const unlocked = DRAGON_UNLOCKS[state.dragonTreasure - 1];
+      if (unlocked) {
+        addMilestone('quiet', '🎁', `New unlock: ${unlocked.icon} ${unlocked.name}!`);
+        setTimeout(() => showToast('quiet', '🎁', 'New unlock!', `${unlocked.icon} ${unlocked.name} is ready to try in Dragon Style.`), 900);
+      }
+      updateStyleBadge();
+      saveCurrentClass();
+      if (!dom.styleModal.classList.contains('hidden')) renderStyleMenu();
+    }
+
+    // ---- The treasure pile in the stage corner (grows in steps with the treasure count) ----
+    const HOARD_INK = '#3b2410';
+    function hoardArt(n) {
+      if (n <= 0) return '';
+      const edge = `stroke="${HOARD_INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+      const coin = (x, y, r = 7) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${r}" ry="${f1(r * 0.52)}" fill="#facc15" ${edge}/><path d="M${f1(x - r * 0.5)} ${f1(y - r * 0.05)} Q${f1(x)} ${f1(y - r * 0.4)} ${f1(x + r * 0.45)} ${f1(y - r * 0.12)}" stroke="#fef9c3" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+      const stack = (x, y, k, r = 7) => Array.from({ length: k }, (_, i) => coin(x, y - i * 3.6, r)).join('');
+      const gem = (x, y, r, c) => `<path d="M${f1(x - r)} ${f1(y - r * 0.2)} L${f1(x - r * 0.5)} ${f1(y - r)} L${f1(x + r * 0.5)} ${f1(y - r)} L${f1(x + r)} ${f1(y - r * 0.2)} L${f1(x)} ${f1(y + r)} Z" fill="${c}" ${edge}/><path d="M${f1(x - r * 0.5)} ${f1(y - r)} L${f1(x - r * 0.2)} ${f1(y - r * 0.2)} L${f1(x)} ${f1(y + r)} M${f1(x + r * 0.5)} ${f1(y - r)} L${f1(x + r * 0.2)} ${f1(y - r * 0.2)}" stroke="white" stroke-width="1" opacity="0.6" fill="none"/>`;
+      const glint = (x, y, r, delay) => `<g class="hoard-glint" style="animation-delay:${delay}s">${sparkle(x, y, r, 'white', 1)}</g>`;
+      const mound = (w, h) => `<path d="M${f1(80 - w)} 88 C${f1(80 - w * 0.8)} ${f1(88 - h * 0.45)} ${f1(80 - w * 0.4)} ${f1(88 - h)} 80 ${f1(88 - h)} C${f1(80 + w * 0.4)} ${f1(88 - h)} ${f1(80 + w * 0.8)} ${f1(88 - h * 0.45)} ${f1(80 + w)} 88 Z" fill="#fbbf24" ${edge}/>`;
+      let inner = `<ellipse cx="80" cy="88" rx="${n >= 11 ? 74 : n >= 6 ? 62 : 48}" ry="6" fill="#000" opacity="0.28"/>`;
+      if (n <= 2) {
+        inner += coin(62, 84) + coin(82, 86, 8) + (n === 2 ? stack(100, 85, 3) + coin(72, 78, 6) : '');
+      } else if (n <= 5) {
+        inner += mound(40, 38);
+        [[60, 80], [80, 82], [100, 80], [70, 70], [90, 71], [80, 60], [52, 86], [108, 86]].forEach(([x, y]) => { inner += coin(x, y); });
+      } else if (n <= 10) {
+        inner += mound(54, 52);
+        [[48, 82], [68, 84], [92, 84], [112, 82], [58, 72], [80, 74], [102, 72], [68, 62], [92, 62], [80, 50]].forEach(([x, y]) => { inner += coin(x, y); });
+        inner += gem(66, 56, 8, '#ef4444') + gem(96, 66, 7, '#38bdf8') + gem(124, 84, 6, '#22c55e') + stack(30, 86, 3, 6);
+      } else {
+        inner += mound(70, 66);
+        [[34, 84], [58, 86], [82, 87], [106, 86], [128, 84], [46, 74], [70, 76], [94, 76], [118, 74], [58, 64], [82, 66], [106, 64], [70, 54], [94, 54]].forEach(([x, y]) => { inner += coin(x, y); });
+        inner += gem(52, 66, 9, '#ef4444') + gem(112, 72, 8, '#38bdf8') + gem(130, 86, 7, '#22c55e') + gem(30, 88, 6, '#a855f7') + stack(142, 87, 4, 6);
+        // golden goblet and crown on top of the pile
+        inner += `<path d="M66 40 L94 40 C94 52 88 56 80 56 C72 56 66 52 66 40 Z M80 56 L80 62 M72 63 L88 63" fill="#facc15" ${edge}/>`;
+        inner += `<g transform="translate(92 26) scale(0.4)">${queenCrown(40, 60, 70)}</g>`;
+        inner += glint(40, 56, 6, 0) + glint(124, 52, 7, 0.8) + glint(80, 30, 6, 1.5) + glint(24, 72, 4.5, 1.1) + glint(138, 70, 5, 0.4);
+      }
+      if (n >= 6 && n <= 10) inner += glint(60, 46, 5, 0.3) + glint(106, 54, 5.5, 1.2);
+      return `<svg viewBox="0 0 160 100" class="w-full h-auto overflow-visible">${inner}</svg>`;
+    }
+    function renderHoard() {
+      const n = state.dragonTreasure;
+      dom.dragonHoard.classList.toggle('hidden', n === 0);
+      dom.dragonHoard.innerHTML = hoardArt(n);
+    }
+
+    // ---- Accessories (all drawn in the same ink-outlined style as the dragon) ----
+    const ACC_EDGE = 'stroke="rgb(var(--dragon-ink))" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+    // (cx, top) is the top of the head, rx / ry its size. The hat sits a little into the head.
+    function hatArt(kind, cx, top, rx, ry) {
+      const by = top + ry * 0.2;
+      if (kind === 'crown') return queenCrown(cx, top + 10, rx * 1.05);
+      if (kind === 'party') {
+        const w = rx * 0.95, tip = by - w * 1.2;
+        return `<g transform="rotate(-10 ${cx} ${f1(by)})"><path d="M${f1(cx - w / 2)} ${f1(by)} L${cx} ${f1(tip)} L${f1(cx + w / 2)} ${f1(by)} Q${cx} ${f1(by + w * 0.1)} ${f1(cx - w / 2)} ${f1(by)} Z" fill="#f472b6" ${ACC_EDGE}/>
+          <path d="M${f1(cx - w * 0.3)} ${f1(by - w * 0.36)} L${f1(cx + w * 0.22)} ${f1(by - w * 0.62)} M${f1(cx - w * 0.14)} ${f1(by - w * 0.78)} L${f1(cx + w * 0.1)} ${f1(by - w * 0.9)}" stroke="#fde047" stroke-width="${f1(w * 0.09)}" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${f1(tip)}" r="${f1(w * 0.1)}" fill="#fde047" ${ACC_EDGE}/></g>`;
+      }
+      if (kind === 'wizard') {
+        const w = rx * 0.66, tip = by - ry * 2.1, bw = rx * 1.12;
+        return `<path d="M${f1(cx - w)} ${f1(by)} Q${f1(cx - w * 0.5)} ${f1(by - ry * 1.1)} ${f1(cx + rx * 0.05)} ${f1(tip + ry * 0.35)} Q${f1(cx + rx * 0.3)} ${f1(tip - ry * 0.1)} ${f1(cx + rx * 0.5)} ${f1(tip + ry * 0.2)} Q${f1(cx + w * 0.8)} ${f1(by - ry * 0.9)} ${f1(cx + w)} ${f1(by)} Z" fill="#6d28d9" ${ACC_EDGE}/>
+          <path d="M${f1(cx - w * 0.96)} ${f1(by - ry * 0.14)} Q${cx} ${f1(by + ry * 0.12)} ${f1(cx + w * 0.96)} ${f1(by - ry * 0.14)}" stroke="#fde047" stroke-width="${f1(ry * 0.16)}" fill="none"/>
+          <ellipse cx="${cx}" cy="${f1(by)}" rx="${f1(bw)}" ry="${f1(ry * 0.17)}" fill="#7c3aed" ${ACC_EDGE}/>
+          ${sparkle(cx - w * 0.2, by - ry * 0.75, ry * 0.2, '#fde047')}${sparkle(cx + w * 0.3, by - ry * 1.3, ry * 0.14, '#fde047')}`;
+      }
+      if (kind === 'pirate') {
+        const w = rx * 1.45, h = ry * 0.85, y = by + ry * 0.12;
+        return `<path d="M${f1(cx - w / 2)} ${f1(y)} C${f1(cx - w * 0.52)} ${f1(y - h * 0.9)} ${f1(cx - w * 0.2)} ${f1(y - h * 1.15)} ${cx} ${f1(y - h * 0.95)} C${f1(cx + w * 0.2)} ${f1(y - h * 1.15)} ${f1(cx + w * 0.52)} ${f1(y - h * 0.9)} ${f1(cx + w / 2)} ${f1(y)} Q${cx} ${f1(y + h * 0.3)} ${f1(cx - w / 2)} ${f1(y)} Z" fill="#1f2937" ${ACC_EDGE}/>
+          <path d="M${f1(cx - w * 0.47)} ${f1(y - h * 0.12)} Q${cx} ${f1(y + h * 0.3)} ${f1(cx + w * 0.47)} ${f1(y - h * 0.12)}" stroke="#facc15" stroke-width="${f1(h * 0.12)}" fill="none" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${f1(y - h * 0.5)}" r="${f1(h * 0.2)}" fill="white"/><circle cx="${f1(cx - h * 0.08)}" cy="${f1(y - h * 0.52)}" r="${f1(h * 0.045)}" fill="#1f2937"/><circle cx="${f1(cx + h * 0.08)}" cy="${f1(y - h * 0.52)}" r="${f1(h * 0.045)}" fill="#1f2937"/>
+          <path d="M${f1(cx - h * 0.26)} ${f1(y - h * 0.22)} L${f1(cx + h * 0.26)} ${f1(y - h * 0.4)} M${f1(cx + h * 0.26)} ${f1(y - h * 0.22)} L${f1(cx - h * 0.26)} ${f1(y - h * 0.4)}" stroke="white" stroke-width="${f1(h * 0.07)}" stroke-linecap="round"/>`;
+      }
+      if (kind === 'flowers') {
+        const pts = [-0.82, -0.5, -0.18, 0.18, 0.5, 0.82].map((t) => [cx + t * rx * 0.97, top + ry - ry * Math.sqrt(1 - t * t) + ry * 0.07]);
+        const fr = Math.max(4.2, rx * 0.12), cols = ['#f472b6', '#fde047', '#ffffff', '#fb923c'];
+        let out = `<path d="M${pts.map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L')}" stroke="#16a34a" stroke-width="${f1(fr * 0.7)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+        pts.forEach(([x, y], i) => {
+          out += Array.from({ length: 5 }, (_, k) => { const a = k * 2 * Math.PI / 5 - Math.PI / 2; return `<circle cx="${f1(x + Math.cos(a) * fr * 0.62)}" cy="${f1(y + Math.sin(a) * fr * 0.62)}" r="${f1(fr * 0.5)}" fill="${cols[i % cols.length]}" stroke="rgb(var(--dragon-ink))" stroke-width="1.2"/>`; }).join('') +
+            `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(fr * 0.32)}" fill="${i % cols.length === 1 ? '#f97316' : '#facc15'}"/>`;
+        });
+        return out;
+      }
+      return '';
+    }
+    // The eyes sit at (cx ± ex, ey) with size e (see dragonFace)
+    function glassesArt(kind, cx, ey, ex, e) {
+      if (kind !== 'round' && kind !== 'shades') return '';
+      const r = Math.min(e * 1.28, ex * 0.93);
+      let out = '';
+      if (kind === 'round') {
+        out += `<path d="M${f1(cx - ex + r)} ${f1(ey - r * 0.1)} Q${cx} ${f1(ey - r * 0.5)} ${f1(cx + ex - r)} ${f1(ey - r * 0.1)}" stroke="#1e293b" stroke-width="2.4" fill="none"/>`;
+        [-1, 1].forEach(s => { out += `<circle cx="${f1(cx + s * ex)}" cy="${f1(ey)}" r="${f1(r)}" fill="#bae6fd" fill-opacity="0.28" stroke="#1e293b" stroke-width="2.6"/>
+          <path d="M${f1(cx + s * ex - r * 0.55)} ${f1(ey - r * 0.2)} Q${f1(cx + s * ex - r * 0.4)} ${f1(ey - r * 0.6)} ${f1(cx + s * ex)} ${f1(ey - r * 0.68)}" stroke="white" stroke-width="1.6" fill="none" opacity="0.8" stroke-linecap="round"/>`; });
+      } else {
+        out += `<path d="M${f1(cx - ex)} ${f1(ey - r * 0.2)} L${f1(cx + ex)} ${f1(ey - r * 0.2)}" stroke="#0f172a" stroke-width="3"/>`;
+        [-1, 1].forEach(s => { out += `<path d="M${f1(cx + s * ex - r)} ${f1(ey - r * 0.55)} L${f1(cx + s * ex + r)} ${f1(ey - r * 0.55)} Q${f1(cx + s * ex + r)} ${f1(ey + r * 0.95)} ${f1(cx + s * ex)} ${f1(ey + r * 0.95)} Q${f1(cx + s * ex - r)} ${f1(ey + r * 0.95)} ${f1(cx + s * ex - r)} ${f1(ey - r * 0.55)} Z" fill="#111827" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M${f1(cx + s * ex - r * 0.6)} ${f1(ey - r * 0.2)} L${f1(cx + s * ex - r * 0.2)} ${f1(ey - r * 0.45)}" stroke="white" stroke-width="2" opacity="0.7" stroke-linecap="round"/>`; });
+      }
+      return out;
+    }
+    // A scarf around the neck (just under the chin of the head at (cx, headCy)), with an end hanging down
+    function scarfArt(color, cx, headCy, rx, ry) {
+      const c = SCARF_COLORS[color];
+      if (!c) return '';
+      const y0 = headCy + ry * 0.76, ym = headCy + ry * 1.12, x = rx * 0.66, t = ry * 0.27;
+      const tx = cx + rx * 0.3, ty = headCy + ry * 0.95, tw = rx * 0.3, tl = ry * 0.95;
+      const band = `M${f1(cx - x)} ${f1(y0)} Q${cx} ${f1(ym)} ${f1(cx + x)} ${f1(y0)}`;
+      return `<path d="M${f1(tx)} ${f1(ty)} L${f1(tx + tw)} ${f1(ty)} L${f1(tx + tw * 1.2)} ${f1(ty + tl)} L${f1(tx + tw * 0.2)} ${f1(ty + tl)} Z" fill="${c}" ${ACC_EDGE}/>
+        <path d="M${f1(tx + tw * 0.16)} ${f1(ty + tl * 0.6)} L${f1(tx + tw * 1.16)} ${f1(ty + tl * 0.6)}" stroke="white" stroke-width="${f1(tl * 0.1)}" opacity="0.55"/>
+        <path d="${band}" stroke="rgb(var(--dragon-ink))" stroke-width="${f1(t + 3.4)}" fill="none" stroke-linecap="round"/>
+        <path d="${band}" stroke="${c}" stroke-width="${f1(t)}" fill="none" stroke-linecap="round"/>
+        <path d="${band}" stroke="white" stroke-width="${f1(t * 0.4)}" fill="none" stroke-dasharray="${f1(t * 0.6)} ${f1(t * 1.1)}" opacity="0.5"/>`;
+    }
+    // A saddle strap around the middle of the body, with a buckle and two flaps
+    function saddleArt(color, bodyCy, rx, ry) {
+      const c = SADDLE_COLORS[color];
+      if (!c) return '';
+      const y = bodyCy + ry * 0.4, hw = rx * 0.9, t = ry * 0.2, ym = y + ry * 0.2;
+      const band = `M${f1(120 - hw)} ${f1(y)} Q120 ${f1(ym)} ${f1(120 + hw)} ${f1(y)}`;
+      const flap = (s) => `<rect x="${f1(120 + s * rx * 0.5 - rx * 0.1)}" y="${f1(y + ry * 0.04)}" width="${f1(rx * 0.2)}" height="${f1(ry * 0.4)}" rx="${f1(rx * 0.06)}" fill="${c}" ${ACC_EDGE}/>`;
+      return `${flap(-1)}${flap(1)}
+        <path d="${band}" stroke="rgb(var(--dragon-ink))" stroke-width="${f1(t + 3.2)}" fill="none" stroke-linecap="round"/>
+        <path d="${band}" stroke="${c}" stroke-width="${f1(t)}" fill="none" stroke-linecap="round"/>
+        <rect x="${f1(120 - rx * 0.12)}" y="${f1(y + ry * 0.03)}" width="${f1(rx * 0.24)}" height="${f1(t * 0.9)}" rx="2" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>`;
+    }
+    // Stars on one wing (wing space: root at 0,0, tip near 88,-80)
+    function wingStarsArt(color) {
+      const c = WING_STAR_COLORS[color];
+      if (!c) return '';
+      const st = (x, y, r) => sparkle(x, y, r, c, 1).replace('/>', ' stroke="rgb(var(--dragon-ink))" stroke-width="1.1" stroke-linejoin="round"/>');
+      return st(52, -34, 8) + st(33, -16, 5.5) + st(68, -50, 6);
+    }
+    // A ring on each of the two main horns: path d is the horn drawn at 0,0 (see the horn code)
+    function hornRingsArt(color, h) {
+      const c = RING_COLORS[color];
+      if (!c) return '';
+      return [0.3, 0.55].map(f => {
+        const x = 0.45 * h * Math.pow(f, 1.5), y = 3 - (h + 3) * f, w = 9 * (1 - f) * 0.95 + 1;
+        return `<path d="M${f1(x - w)} ${f1(y + 1.5)} Q${f1(x)} ${f1(y - 2.6)} ${f1(x + w)} ${f1(y + 0.5)}" stroke="rgb(var(--dragon-ink))" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${f1(x - w)} ${f1(y + 1.5)} Q${f1(x)} ${f1(y - 2.6)} ${f1(x + w)} ${f1(y + 0.5)}" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+      }).join('');
+    }
+    // A nest of twigs the egg sits in: back (behind the egg) and front rim (over its bottom)
+    function nestArt(color) {
+      const c = NEST_COLORS[color];
+      if (!c) return null;
+      const [dark, light] = c;
+      const twigs = [[46, 214, 92, 226], [78, 232, 134, 222], [118, 224, 168, 232], [64, 222, 150, 238], [150, 216, 194, 222], [40, 208, 78, 220]]
+        .map(([a, b, d, e]) => `<path d="M${a} ${b} L${d} ${e}" stroke="${light}" stroke-width="3.4" stroke-linecap="round"/>`).join('');
+      return {
+        back: `<ellipse cx="120" cy="206" rx="86" ry="24" fill="${dark}" ${ACC_EDGE}/><path d="M50 200 L90 192 M150 192 L190 200" stroke="${light}" stroke-width="3" stroke-linecap="round"/>`,
+        front: `<path d="M34 202 C44 256 196 256 206 202 C190 220 50 220 34 202 Z" fill="${dark}" ${ACC_EDGE}/>${twigs}`,
+      };
+    }
+
+    // look: what the dragon wears (see LOOK_DEFAULTS); null = nothing. Every level draws it at its own head, neck, back and wings.
+    function dragonArt(level, stars = 0, sp = DRAGON_SPECIES.volcano, crown = false, rarity = 'common', look = null) {
+      const wear = look ? { ...LOOK_DEFAULTS, ...look } : LOOK_DEFAULTS;
+      const nest = nestArt(wear.nest);
       const shadow = (rx) => `<ellipse cx="120" cy="224" rx="${rx}" ry="8" class="dg-ink" opacity="0.28"/>`;
 
       if (level === 0) {
-        return shadow(48) + atFeet(0.72, `<g class="dg-egg-rock">${eggShell(rarityEggMarks(rarity))}</g>`) + zzz(158, 105);
+        const egg = `<g class="dg-egg-rock">${eggShell(rarityEggMarks(rarity))}${hatArt(wear.hat, 120, 72, 30, 30)}</g>`;
+        return shadow(48) + atFeet(0.72, nest ? nest.back + egg + nest.front : egg) + zzz(158, 105);
       }
 
       if (level === 1) {
         const hx = 120, hy = 128, hrx = 40, hry = 36;
+        const ringC = RING_COLORS[wear.horns];
+        const ringsAtHatch = ringC ? `<path d="M99.6 92.4 L107.6 92.4 M140.4 92.4 L132.4 92.4" stroke="${ringC}" stroke-width="3" stroke-linecap="round"/>` : '';
         const head = `
-          <path class="dg-horn" d="M98 98 l4 -14 l8 12 Z"/><path class="dg-horn" d="M142 98 l-4 -14 l-8 12 Z"/>
+          <path class="dg-horn" d="M98 98 l4 -14 l8 12 Z"/><path class="dg-horn" d="M142 98 l-4 -14 l-8 12 Z"/>${ringsAtHatch}
           <ellipse cx="${hx + 4}" cy="${hy}" rx="${hrx}" ry="${hry}" class="dg-shade"/>
           <ellipse cx="${hx}" cy="${hy}" rx="${hrx}" ry="${hry}" class="dg-body"/>
-          ${dragonFace(hx, hy, hrx, hry, 13)}${rarityGem(rarity, hx, hy - hry * 0.62, 3.6)}`;
+          ${dragonFace(hx, hy, hrx, hry, 13)}${rarityGem(rarity, hx, hy - hry * 0.62, 3.6)}${glassesArt(wear.glasses, hx, hy - hry * 0.08, hrx * 0.4, 13)}`;
         const bottom = `
           <path class="dg-belly" d="M62 162 L76 148 L90 164 L104 146 L120 162 L136 146 L150 164 L164 148 L178 162 C178 204 152 224 120 224 C88 224 62 204 62 162 Z"/>
           <circle class="dg-body" cx="98" cy="200" r="7"/><circle class="dg-body" cx="148" cy="196" r="5"/><circle class="dg-body" cx="132" cy="184" r="4"/>
@@ -4983,7 +5310,8 @@
         const cap = `<g transform="rotate(-14 120 92)">
           <path class="dg-belly" d="M84 100 C86 66 154 66 156 100 L144 90 L132 102 L120 88 L108 102 L96 90 Z"/>
           <circle class="dg-body" cx="128" cy="80" r="5"/><circle class="dg-body" cx="106" cy="88" r="3.5"/></g>`;
-        return shadow(48) + atFeet(0.72, `<g class="dg-egg-rock">${head}${bottom}${cap}</g>`) + zzz(150, 100);
+        const hatch = `<g class="dg-egg-rock">${head}${bottom}${scarfArt(wear.scarf, hx, hy, hrx, hry)}${cap}${hatArt(wear.hat, 126, 74, 28, 24)}</g>`;
+        return shadow(48) + atFeet(0.72, nest ? nest.back + hatch + nest.front : hatch) + zzz(150, 100);
       }
 
       // Each type stretches or squashes the shared body shape
@@ -5033,6 +5361,7 @@
         const wing = p.wing * (1 + power * 0.06); // wings grow with each star past 3
         parts += `<g transform="translate(${f1(sx)} ${f1(sy)}) scale(${f1(s * wing * 100) / 100} ${f1(wing * 100) / 100})"><g class="dg-wing-flap">
           ${wingArt(wingKind)}
+          ${wingStarsArt(wear.wings)}
           ${stars >= 2 ? `<g transform="scale(${wb.vein || 1})">${glowVein('M14 -14 L30 -26 L36 -22 L52 -44 L60 -42 L70 -62 M36 -22 L50 -24 L62 -20 M52 -44 L66 -40', 3.5, veinColor)}</g>` : ''}
         </g></g>`;
       });
@@ -5076,6 +5405,8 @@
         parts += glowVein(`M120 ${f1(cy0)} L113 ${f1(cy0 + 14)} L123 ${f1(cy0 + 24)} L116 ${f1(cy0 + 40)} M123 ${f1(cy0 + 24)} L133 ${f1(cy0 + 30)}`, 4, veinColor);
       }
 
+      parts += saddleArt(wear.saddle, bodyCy, p.bodyRx, p.bodyRy);
+
       // Little arms resting on the belly
       [-1, 1].forEach(s => {
         const ax = 120 + s * p.bodyRx * 0.55, ay = bodyCy - p.bodyRy * 0.05;
@@ -5111,7 +5442,7 @@
       });
       [-1, 1].forEach(s => {
         const hx = 120 + s * p.headRx * 0.5, hy = headCy - p.headRy * 0.7;
-        parts += `<g transform="translate(${f1(hx)} ${f1(hy)}) scale(${s} 1)"><path class="dg-horn" d="M-9 4 Q-4 ${f1(-h * 0.7)} ${f1(h * 0.45)} ${f1(-h)} Q${f1(h * 0.1)} ${f1(-h * 0.4)} 9 2 Z"/></g>`;
+        parts += `<g transform="translate(${f1(hx)} ${f1(hy)}) scale(${s} 1)"><path class="dg-horn" d="M-9 4 Q-4 ${f1(-h * 0.7)} ${f1(h * 0.45)} ${f1(-h)} Q${f1(h * 0.1)} ${f1(-h * 0.4)} 9 2 Z"/>${hornRingsArt(wear.horns, h)}</g>`;
       });
       // Small crest spikes
       for (let i = 0; i < p.crest; i++) {
@@ -5125,11 +5456,14 @@
       parts += `<ellipse cx="124" cy="${f1(headCy)}" rx="${p.headRx}" ry="${p.headRy}" class="dg-shade"/>
         <ellipse cx="120" cy="${f1(headCy)}" rx="${p.headRx}" ry="${p.headRy}" class="dg-body"/>
         ${dragonFace(120, f1(headCy), p.headRx, p.headRy, p.eye, { brows: p.brows, glow: p.mega })}`;
+      parts += scarfArt(wear.scarf, 120, headCy, p.headRx, p.headRy);
       // Rarity marks: a gem on the forehead and, for the rarest, a bead collar under the chin
       parts += rarityGem(rarity, 120, headCy - p.headRy * 0.56, p.headRx * 0.085);
       parts += rarityCollar(rarity, 120, headCy + p.headRy * 0.97, p.headRx * 0.5, p.headRx * 0.062);
-      // Monarchs wear a crown on top of the head
-      if (crown) parts += queenCrown(120, headTop + 10, p.headRx * 1.05);
+      parts += glassesArt(wear.glasses, 120, headCy - p.headRy * 0.08, p.headRx * 0.4, p.eye);
+      // A hat on top of the head; Monarchs wear a crown there unless they chose a hat
+      if (wear.hat !== 'none') parts += hatArt(wear.hat, 120, headTop, p.headRx, p.headRy);
+      else if (crown) parts += queenCrown(120, headTop + 10, p.headRx * 1.05);
 
       // Mega sparks
       let sparks = '';
@@ -5716,6 +6050,7 @@
       setupFullscreen();
       setupHeaderToggle();
       setupGallery();
+      setupStyleMenu();
       setupScenes();
       setupMenuBackdrops();
       startTimerLoop();
@@ -6025,7 +6360,7 @@
       return (p && p.name) || 'My class';
     };
     const CLASSES_KEY = 'quietloud-classes';
-    const DRAGON_FIELDS = ['dragonProgress', 'dragonLevel', 'dragonBest', 'dragonFamily', 'dragonLineage', 'speciesBag', 'dragonHearts', 'dragonHiding', 'dragonCoaxMs'];
+    const DRAGON_FIELDS = ['dragonProgress', 'dragonLevel', 'dragonBest', 'dragonFamily', 'dragonLineage', 'speciesBag', 'dragonHearts', 'dragonHiding', 'dragonCoaxMs', 'dragonTreasure', 'treasureMs', 'treasureSeen', 'dragonLook'];
     let lastClassSave = 0;
 
     function loadClasses() {
@@ -6037,7 +6372,7 @@
     function saveClasses(all) {
       try { localStorage.setItem(CLASSES_KEY, JSON.stringify(all)); } catch (e) {}
     }
-    const freshDragon = () => ({ dragonProgress: 0, dragonLevel: 0, dragonBest: 0, dragonFamily: 0, dragonLineage: [], speciesBag: [], dragonHearts: dragonSettings.hearts, dragonHiding: false, dragonCoaxMs: 0 });
+    const freshDragon = () => ({ dragonProgress: 0, dragonLevel: 0, dragonBest: 0, dragonFamily: 0, dragonLineage: [], speciesBag: [], dragonHearts: dragonSettings.hearts, dragonHiding: false, dragonCoaxMs: 0, dragonTreasure: 0, treasureMs: 0, treasureSeen: 0, dragonLook: { ...LOOK_DEFAULTS } });
     function snapshotDragon() {
       const snap = {};
       DRAGON_FIELDS.forEach(k => { snap[k] = state[k]; });
@@ -6088,17 +6423,21 @@
       state.currentClass = SOLO;
       Object.assign(state, freshDragon(), saved ? JSON.parse(JSON.stringify(saved.dragon)) : {});
       state.dragonHearts = Math.min(state.dragonHearts, dragonSettings.hearts);
+      sanitizeTreasure();
       state.classTotals = saved && saved.totals ? { ...saved.totals } : { quietMs: 0, loudMs: 0 };
       state.dragonHistory = [];
       state.dragonGraceMs = 0;
       state.dragonBaseline = snapshotDragon();
       renderDragon();
+      updateStyleBadge();
       updateDragonMood();
     }
     function restartClassDragon() {
-      if (!confirm(`Start ${profileName()}'s dragon over as a new egg? Its Gallery is kept.`)) return;
+      if (!confirm(`Start ${profileName()}'s dragon over as a new egg? Its Gallery, treasure and style are kept.`)) return;
       resetAllTimers(true); // first, so the session that just ended is logged with the old dragon
-      Object.assign(state, freshDragon());
+      // The class keeps its treasure and what the dragon wears, like the Gallery
+      const kept = { dragonTreasure: state.dragonTreasure, treasureMs: state.treasureMs, treasureSeen: state.treasureSeen, dragonLook: state.dragonLook };
+      Object.assign(state, freshDragon(), kept);
       state.dragonBaseline = snapshotDragon();
       renderDragon();
       updateDragonMood();
@@ -6632,6 +6971,103 @@
       });
     }
 
+    /* ==========================================================================
+       DRAGON STYLE (top bar): what the dragon wears. Treasure unlocks more.
+       ========================================================================== */
+    let stylePreviewLevel = null;
+    const capital = (t) => t[0].toUpperCase() + t.slice(1);
+
+    function updateStyleBadge() {
+      const got = Math.min(state.dragonTreasure, DRAGON_UNLOCKS.length);
+      document.getElementById('styleNewDot').classList.toggle('hidden', got <= Math.min(state.treasureSeen, DRAGON_UNLOCKS.length));
+    }
+    function openStyleMenu() {
+      dom.styleModal.classList.remove('hidden');
+      dom.styleModal.classList.add('flex');
+      stylePreviewLevel = null;
+      renderStyleMenu();
+      // Mark the new unlocks as seen (after this render, so they still show as NEW once)
+      state.treasureSeen = state.dragonTreasure;
+      saveCurrentClass();
+      updateStyleBadge();
+    }
+    function closeStyleMenu() {
+      dom.styleModal.classList.add('hidden');
+      dom.styleModal.classList.remove('flex');
+    }
+    // The preview starts at the dragon's own size, then tapping steps through the others
+    const previewLevels = () => [...new Set([state.dragonLevel, 0, 1, 2, 3, 4, 5, DRAGON_TOP_LEVEL])];
+
+    function renderStyleMenu() {
+      const entry = currentDragon(), look = wornLook();
+      const level = stylePreviewLevel === null ? state.dragonLevel : stylePreviewLevel;
+      document.getElementById('stylePreviewSvg').innerHTML = awakeArt(level, entry, look);
+      document.getElementById('stylePreviewLabel').textContent = `${levelInfo(level, entry).name} · tap to see more`;
+
+      // Treasure so far and the way to the next one
+      const n = state.dragonTreasure, total = DRAGON_UNLOCKS.length, next = DRAGON_UNLOCKS[n];
+      const needMs = dragonSettings.treasureMin * 60000;
+      document.getElementById('styleProgress').innerHTML = `
+        <div class="font-bold text-amber-300">💰 Treasure found: ${n}</div>
+        <div class="text-slate-300 mt-1">${state.dragonHiding ? 'The dragon is hiding. Treasure hunting starts again when it comes back.' : `Next treasure in ${formatShort(needMs - state.treasureMs)} of quiet`}</div>
+        <div class="h-2.5 mt-2 rounded-full bg-violet-900 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-quiet-400" style="width:${Math.min(100, (state.treasureMs / needMs) * 100)}%"></div></div>
+        <div class="text-slate-300 mt-2">${next ? `Next unlock: <span class="font-bold text-white">${next.icon} ${next.name}</span>` : 'Everything is unlocked! 🎉'}</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">${Math.min(n, total)} of ${total} unlocked</div>`;
+
+      const dot = (bg) => `<span class="relative shrink-0 w-5 h-5 rounded-full border border-black/30 overflow-hidden" style="background:${bg}"></span>`;
+      const emo = (e) => `<span class="shrink-0 w-5 text-center text-base leading-none">${e}</span>`;
+      const none = ['none', 'None', emo('🚫')];
+      const colors = (map) => [none, ...Object.entries(map).map(([k, c]) => [k, capital(k), dot(c)])];
+      const sections = [
+        ['Hat', 'hat', Object.entries(HATS).map(([k, [name, icon]]) => [k, name, emo(icon)])],
+        ['Glasses', 'glasses', Object.entries(GLASSES).map(([k, [name, icon]]) => [k, name, emo(icon)])],
+        ['Scarf colour', 'scarf', colors(SCARF_COLORS)],
+        ['Horns', 'horns', colors(RING_COLORS).map(([k, name, sw]) => [k, k === 'none' ? name : `${name} rings`, sw])],
+        ['Wings', 'wings', colors(WING_STAR_COLORS).map(([k, name, sw]) => [k, k === 'none' ? name : `${name} stars`, sw])],
+        ['Saddle', 'saddle', colors(SADDLE_COLORS)],
+        ['Nest colour', 'nest', [none, ...Object.entries(NEST_COLORS).map(([k, c]) => [k, capital(k), dot(c[1])])]],
+      ];
+      // Unlocks the class got since last opening this menu
+      const fresh = new Set(DRAGON_UNLOCKS.slice(Math.min(state.treasureSeen, n), n).map(u => u.id));
+
+      document.getElementById('styleSections').innerHTML = sections.map(([title, key, items]) => `
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">${title}</div>
+          <div class="grid grid-cols-2 gap-1.5">${items.map(([value, label, swatch]) => {
+            const id = lookUnlockId(key, value);
+            const locked = !isUnlocked(id);
+            const active = look[key] === value;
+            const more = locked ? unlockAt(id) - n : 0;
+            const cls = locked ? 'bg-violet-950/60 text-slate-500 border-violet-800 border-dashed cursor-not-allowed'
+              : active ? 'bg-quiet-500/20 text-quiet-200 border-quiet-400' : 'bg-violet-800 text-slate-300 border-violet-700 hover:bg-violet-750';
+            const tag = locked ? `<span class="ml-auto shrink-0 text-[10px] whitespace-nowrap">🔒 ${more} more treasure${more === 1 ? '' : 's'}</span>`
+              : fresh.has(id) ? '<span class="ml-auto shrink-0 text-[9px] px-1 rounded bg-pink-500 text-white on-color">NEW</span>' : '';
+            return `<button type="button" data-key="${key}" data-value="${value}" aria-pressed="${active}" ${locked ? `disabled title="Unlocks with treasure #${unlockAt(id)}"` : `title="${label}"`}
+              class="flex items-center gap-2 py-1.5 px-2 rounded-lg border-2 text-xs font-bold transition min-w-0 ${cls}">
+              <span class="${locked ? 'opacity-40 grayscale' : ''} flex">${swatch}</span><span class="truncate">${label}</span>${tag}</button>`;
+          }).join('')}</div>
+        </div>`).join('');
+      document.querySelectorAll('#styleSections button:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dragonLook[btn.dataset.key] = btn.dataset.value;
+          saveCurrentClass();
+          renderDragon();
+          renderStyleMenu();
+        });
+      });
+    }
+
+    function setupStyleMenu() {
+      document.getElementById('styleBtn').addEventListener('click', openStyleMenu);
+      document.getElementById('closeStyleBtn').addEventListener('click', closeStyleMenu);
+      document.getElementById('stylePreviewBtn').addEventListener('click', () => {
+        const levels = previewLevels(), now = stylePreviewLevel === null ? state.dragonLevel : stylePreviewLevel;
+        stylePreviewLevel = levels[(levels.indexOf(now) + 1) % levels.length];
+        renderStyleMenu();
+      });
+      updateStyleBadge();
+    }
+
     function openGallery() {
       renderGallery();
       dom.galleryModal.classList.remove('hidden');
@@ -6667,7 +7103,7 @@
     const FS_EXIT_ICON = '<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>';
 
     // All pop-up menus (modals)
-    const MENU_IDS = ['cardModal', 'leaderboardModal', 'galleryModal', 'sceneModal', 'settingsModal', 'logsModal', 'calibrateModal', 'timeExpiredModal'];
+    const MENU_IDS = ['cardModal', 'leaderboardModal', 'galleryModal', 'styleModal', 'sceneModal', 'settingsModal', 'logsModal', 'calibrateModal', 'timeExpiredModal'];
     const openMenus = () => MENU_IDS.map(id => document.getElementById(id)).filter(el => el && !el.classList.contains('hidden'));
     function closeAllMenus() {
       openMenus().forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); });
@@ -6783,6 +7219,7 @@
       heartSec: (v) => v === 60 ? '1 min' : `${v} sec`,
       hideSec: (v) => v >= 60 ? `${v / 60} min` : `${v} sec`,
       graceSec: (v) => v === 0 ? 'Off' : `${v} sec`,
+      treasureMin: (v) => `${v} min`,
     };
 
     function setDragonSetting(key, value) {
@@ -6862,7 +7299,7 @@
     }
 
     function renderDragonSettings() {
-      const pickers = { quietMin: 'dragonQuietPicker', hearts: 'dragonHeartsPicker', heartSec: 'dragonHeartSecPicker', hideSec: 'dragonHidePicker', graceSec: 'dragonGracePicker' };
+      const pickers = { quietMin: 'dragonQuietPicker', hearts: 'dragonHeartsPicker', heartSec: 'dragonHeartSecPicker', hideSec: 'dragonHidePicker', graceSec: 'dragonGracePicker', treasureMin: 'dragonTreasurePicker' };
       Object.entries(pickers).forEach(([key, id]) => {
         const el = document.getElementById(id);
         el.innerHTML = DRAGON_OPTIONS[key].map(v => {
