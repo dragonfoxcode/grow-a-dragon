@@ -4063,7 +4063,16 @@
 
       // Ratio: Quiet to Loud, the smaller side as 1 (e.g. 3.5 : 1 or 1 : 2), from the time really spent
       const ratioQ = state.quietElapsedMs, ratioL = state.loudElapsedMs;
-      const fmtRatio = (x) => x >= 100 ? '99+' : x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10);
+      // no cap: 1,250 : 1 is fine; from 100,000 on it switches to scientific notation (1.2×10⁵) to stay short
+      const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      const fmtRatio = (x) => {
+        if (x >= 1e5) {
+          let e = Math.floor(Math.log10(x)), m = Math.round(x / 10 ** e * 10) / 10;
+          if (m >= 10) { m = 1; e += 1; }
+          return `${m}×10${String(e).split('').map(d => SUP[d]).join('')}`;
+        }
+        return x >= 10 ? Math.round(x).toLocaleString('en-US') : String(Math.round(x * 10) / 10);
+      };
       let ratioText = '1 : 1';
       if (netSign > 0) ratioText = ratioL < 1000 ? '1 : 0' : fmtRatio(ratioQ / ratioL) + ' : 1';
       else if (netSign < 0) ratioText = ratioQ < 1000 ? '0 : 1' : '1 : ' + fmtRatio(ratioL / ratioQ);
